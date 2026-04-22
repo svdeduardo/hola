@@ -1,0 +1,271 @@
+/* ============================================
+   RESPONSIVE.CSS - Adaptaciones responsive
+   ============================================ */
+
+/* ============================================
+   BREAKPOINTS:
+   - Móvil: < 700px
+   - Tablet: 700px - 1099px  
+   - Escritorio pequeño: 1100px - 1399px
+   - Escritorio grande: >= 1400px
+   ============================================ */
+
+/* ============================================
+   MÓVIL (< 700px)
+   ============================================ */
+@media (max-width: 699px) {
+    /* Header móvil */
+    .main-header {
+        padding: 0 8px;
+    }
+    
+    .search-container {
+        display: none;
+    }
+    
+    .header-center {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        height: 60px;
+        background-color: white;
+        box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    .nav-item {
+        height: 100%;
+        border-radius: 0;
+    }
+    
+    .nav-item.active::after {
+        top: 0;
+        bottom: auto;
+        border-radius: 0 0 2px 2px;
+    }
+    
+    .header-right .icon-btn:not(.notifications-btn),
+    .header-right .profile-btn {
+        display: none;
+    }
+    
+    /* Feed móvil */
+    .main-container {
+        padding-top: 56px;
+        padding-bottom: 60px; /* Espacio para nav inferior */
+    }
+    
+    .main-feed {
+        min-width: 100%;
+        max-width: 100%;
+        padding: 8px 0;
+    }
+    
+    /* Historias móvil */
+    .stories-container {
+        padding: 0 8px;
+    }
+    
+    .story-card {
+        width: 90px;
+        min-width: 90px;
+        height: 160px;
+    }
+    
+    /* Publicaciones móvil */
+    .create-post-box,
+    .post-card,
+    .reels-section,
+    .friend-suggestions {
+        margin: 0 8px;
+        border-radius: 0;
+    }
+    
+    /* Ocultar sidebars */
+    .sidebar-left,
+    .sidebar-right {
+        display: none;
+    }
+    
+    /* Ajustar acciones de publicación */
+    .post-action span {
+        display: none;
+    }
+    
+    .create-post-actions {
+        justify-content: space-around;
+    }
+    
+    .post-action {
+        padding: 8px;
+    }
+}
+
+/* ============================================
+   TABLET (700px - 1099px)
+   ============================================ */
+@media (min-width: 700px) and (max-width: 1099px) {
+    .main-container {
+        justify-content: center;
+    }
+    
+    .main-feed {
+        min-width: 600px;
+        max-width: 680px;
+    }
+    
+    /* Ocultar sidebars en tablet */
+    .sidebar-left,
+    .sidebar-right {
+        display: none;
+    }
+    
+    /* Header ajustado */
+    .search-input {
+        display: none;
+    }
+    
+    .search-box {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+        cursor: pointer;
+    }
+    
+    .search-icon {
+        margin: 0;
+    }
+    
+    .header-left {
+        max-width: 120px;
+    }
+    
+    .header-right {
+        max-width: 200px;
+    }
+}
+
+/* ============================================
+   ESCRITORIO PEQUEÑO (1100px - 1399px)
+   ============================================ */
+@media (min-width: 1100px) and (max-width: 1399px) {
+    .main-container {
+        justify-content: flex-start;
+        gap: 0;
+    }
+    
+    /* Mostrar solo sidebar izquierda */
+    .sidebar-left {
+        display: block;
+        width: 280px;
+        min-width: 280px;
+    }
+    
+    .sidebar-right {
+        display: none;
+    }
+    
+    .main-feed {
+        flex: 1;
+        max-width: 680px;
+    }
+}
+
+/* ============================================
+   ESCRITORIO GRANDE (>= 1400px)
+   ============================================ */
+@media (min-width: 1400px) {
+    .main-container {
+        justify-content: space-between;
+        gap: 32px;
+        padding: 0 32px;
+    }
+    
+    .sidebar-left {
+        width: 360px;
+    }
+    
+    .sidebar-right {
+        display: block;
+        width: 360px;
+    }
+    
+    .main-feed {
+        max-width: 680px;
+    }
+}
+
+/* ============================================
+   AJUSTES GENERALES RESPONSIVE
+   ============================================ */
+
+/* Scroll horizontal en historias siempre visible */
+.stories-container {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Imágenes responsive */
+.post-image,
+.story-img,
+.reel-video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Texto que no se desborde */
+.post-text,
+.story-name,
+.suggestion-name,
+.contact-name {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Botones más grandes en touch */
+@media (pointer: coarse) {
+    .post-action-btn,
+    .post-action,
+    .left-nav-item,
+    .contact-item {
+        min-height: 44px;
+    }
+    
+    .icon-btn,
+    .profile-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Dark mode support (opcional) */
+@media (prefers-color-scheme: dark) {
+    /* Puedes agregar variables de color oscuro aquí si lo deseas */
+}
+
+/* Reducir animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Orientación landscape en móvil */
+@media (max-width: 699px) and (orientation: landscape) {
+    .header-center {
+        position: relative;
+        bottom: auto;
+        box-shadow: none;
+        height: 56px;
+    }
+    
+    .main-container {
+        padding-bottom: 0;
+    }
+}

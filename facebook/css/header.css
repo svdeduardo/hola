@@ -1,0 +1,262 @@
+/* ============================================
+   HEADER.CSS - Barra superior fija de Facebook
+   ============================================ */
+
+/* Header principal fijo */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+/* ============================================
+   SECCIÓN IZQUIERDA: Logo y búsqueda
+   ============================================ */
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 320px;
+}
+
+/* Logo Facebook */
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.facebook-logo {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.facebook-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Contenedor de búsqueda */
+.search-container {
+    position: relative;
+    flex: 1;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: #f0f2f5;
+    border-radius: 50px;
+    padding: 8px 12px;
+    height: 40px;
+    transition: background-color 0.2s ease;
+    cursor: text;
+}
+
+.search-box:hover,
+.search-box:focus-within {
+    background-color: #e4e6eb;
+}
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+}
+
+.search-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 15px;
+    color: #050505;
+    width: 100%;
+    font-family: inherit;
+}
+
+.search-input::placeholder {
+    color: #65676b;
+}
+
+/* ============================================
+   SECCIÓN CENTRAL: Navegación principal
+   ============================================ */
+
+.header-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    max-width: 680px;
+    height: 100%;
+    gap: 8px;
+}
+
+/* Items de navegación */
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 52px;
+    border-radius: 8px;
+    color: #65676b;
+    text-decoration: none;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.nav-item:hover {
+    background-color: #f0f2f5;
+}
+
+.nav-item.active {
+    color: #1877f2;
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #1877f2;
+    border-radius: 2px 2px 0 0;
+}
+
+.nav-item svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* ============================================
+   SECCIÓN DERECHA: Iconos de usuario
+   ============================================ */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+    max-width: 320px;
+}
+
+/* Botones de iconos circulares */
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e4e6eb;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+    background-color: #d8dadf;
+}
+
+.icon-btn svg {
+    color: #050505;
+}
+
+/* Badge de notificaciones */
+.notifications-btn {
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: #e41e3f;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border: 2px solid #ffffff;
+}
+
+/* Botón de perfil */
+.profile-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    background: none;
+}
+
+.profile-img-small {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* ============================================
+   EFECTOS HOVER Y ESTADOS ACTIVOS
+   ============================================ */
+
+.icon-btn:active,
+.profile-btn:active {
+    transform: scale(0.96);
+}
+
+/* Tooltip simple para accesibilidad */
+.icon-btn[aria-label]:hover::after,
+.nav-item[aria-label]:hover::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: -30px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1001;
+    opacity: 0;
+    animation: fadeIn 0.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Ocultar tooltip en touch devices */
+@media (hover: none) {
+    .icon-btn[aria-label]:hover::after,
+    .nav-item[aria-label]:hover::after {
+        display: none;
+    }
+}

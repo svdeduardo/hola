@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook</title>
+    <!-- Reset básico -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #050505;
+            overflow-x: hidden;
+        }
+        
+        /* Layout principal de 3 columnas */
+        .main-container {
+            display: flex;
+            max-width: 1920px;
+            margin: 0 auto;
+            padding-top: 56px; /* Espacio para header fijo */
+        }
+    </style>
+    
+    <!-- Archivos CSS separados -->
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/sidebar-left.css">
+    <link rel="stylesheet" href="css/feed.css">
+    <link rel="stylesheet" href="css/sidebar-right.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- HEADER FIJO SUPERIOR -->
+    <header class="main-header">
+        <div class="header-left">
+            <!-- Logo Facebook -->
+            <a href="#" class="logo-link">
+                <svg class="facebook-logo" viewBox="0 0 36 36" fill="url(#logoGradient)">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#18acfd;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0066ff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M20.181 35.87C29.094 34.791 36 27.202 36 18c0-9.941-8.059-18-18-18S0 8.059 0 18c0 8.442 5.811 15.526 13.652 17.471L14 34h5.5l.681 1.87Z"></path>
+                    <path fill="white" d="M13.651 35.471v-11.97H9.936V18h3.715v-2.37c0-6.127 2.772-8.964 8.784-8.964 1.138 0 3.103.223 3.91.446v4.983c-.425-.043-1.167-.065-2.081-.065-2.952 0-4.021 1.126-4.021 3.576V18h5.978l-1.007 5.5h-4.867v12.37a18.183 18.183 0 0 1-6.53-.399Z"></path>
+                </svg>
+            </a>
+            
+            <!-- Barra de búsqueda -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="search-icon">
+                        <svg viewBox="0 0 16 16" width="16" height="16">
+                            <path fill="#65676b" d="M15.56 15.56a.75.75 0 0 1-1.06 0l-3.18-3.18a6.5 6.5 0 1 1 1.06-1.06l3.18 3.18a.75.75 0 0 1 0 1.06zM6.5 11.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+                        </svg>
+                    </i>
+                    <input type="text" placeholder="Buscar en Facebook" class="search-input">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navegación central -->
+        <nav class="header-center">
+            <a href="#" class="nav-item active" aria-label="Inicio">
+                <svg viewBox="0 0 28 28" width="28" height="28">
+                    <path fill="currentColor" d="M25.825 12.485C25.823 12.483 25.821 12.48 25.818 12.478L14.998 2.657C14.583 2.243 14 2.022 13.409 2.022C12.818 2.022 12.235 2.243 11.82 2.658L1.18 13.298C1.052 13.426 0.983 13.604 1.003 13.784C1.023 13.965 1.129 14.124 1.282 14.22C1.435 14.316 1.618 14.338 1.789 14.28L3.058 13.835V24.01C3.058 24.557 3.501 25 4.048 25H10.052C10.599 25 11.042 24.557 11.042 24.01V17.51H15.956V24.01C15.956 24.557 16.399 25 16.946 25H22.95C23.497 25 23.94 24.557 23.94 24.01V13.834L25.177 14.269C25.349 14.327 25.531 14.305 25.684 14.209C25.837 14.113 25.943 13.954 25.963 13.773C25.983 13.593 25.914 13.415 25.786 13.287L25.825 12.485Z"/>
+                </svg>
+            </a>
+            <a href="#" class="nav-item" aria-label="Watch">
+                <svg viewBox="0 0 28 28" width="28" height="28">
+                    <path fill="currentColor" d="M8.75 25.25C8.336 25.25 8 24.914 8 24.5V12.5C8 12.086 8.336 11.75 8.75 11.75H12.25V8.75C12.25 8.336 12.586 8 13 8H15C15.414 8 15.75 8.336 15.75 8.75V11.75H19.25C19.664 11.75 20 12.086 20 12.5V24.5C20 24.914 19.664 25.25 19.25 25.25H8.75ZM22.5 8.75H25.25C25.664 8.75 26 9.086 26 9.5V23.5C26 23.914 25.664 24.25 25.25 24.25H22.5V8.75ZM6.5 8.75V24.25H3.75C3.336 24.25 3 23.914 3 23.5V9.5C3 9.086 3.336 8.75 3.75 8.75H6.5Z"/>
+                </svg>
+            </a>
+            <a href="#" class="nav-item" aria-label="Marketplace">
+                <svg viewBox="0 0 28 28" width="28" height="28">
+                    <path fill="currentColor" d="M5 7C5 5.89543 5.89543 5 7 5H21C22.1046 5 23 5.89543 23 7V21C23 22.1046 22.1046 23 21 23H7C5.89543 23 5 22.1046 5 21V7ZM7 7H21V21H7V7ZM11 11C11 10.4477 11.4477 10 12 10H16C16.5523 10 17 10.4477 17 11V16C17 16.5523 16.5523 17 16 17H12C11.4477 17 11 16.5523 11 16V11Z"/>
+                </svg>
+            </a>
+            <a href="#" class="nav-item" aria-label="Grupos">
+                <svg viewBox="0 0 28 28" width="28" height="28">
+                    <path fill="currentColor" d="M10.5 13C11.8807 13 13 11.8807 13 10.5C13 9.11929 11.8807 8 10.5 8C9.11929 8 8 9.11929 8 10.5C8 11.8807 9.11929 13 10.5 13ZM17.5 13C18.8807 13 20 11.8807 20 10.5C20 9.11929 18.8807 8 17.5 8C16.1193 8 15 9.11929 15 10.5C15 11.8807 16.1193 13 17.5 13ZM10.5 20C11.8807 20 13 18.8807 13 17.5C13 16.1193 11.8807 15 10.5 15C9.11929 15 8 16.1193 8 17.5C8 18.8807 9.11929 20 10.5 20ZM17.5 20C18.8807 20 20 18.8807 20 17.5C20 16.1193 18.8807 15 17.5 15C16.1193 15 15 16.1193 15 17.5C15 18.8807 16.1193 20 17.5 20Z"/>
+                </svg>
+            </a>
+            <a href="#" class="nav-item" aria-label="Juegos">
+                <svg viewBox="0 0 28 28" width="28" height="28">
+                    <path fill="currentColor" d="M23.5 9.5H4.5C3.67157 9.5 3 10.1716 3 11V17C3 17.8284 3.67157 18.5 4.5 18.5H23.5C24.3284 18.5 25 17.8284 25 17V11C25 10.1716 24.3284 9.5 23.5 9.5ZM4.5 11H23.5V17H4.5V11ZM8 14.5C7.17157 14.5 6.5 13.8284 6.5 13C6.5 12.1716 7.17157 11.5 8 11.5C8.82843 11.5 9.5 12.1716 9.5 13C9.5 13.8284 8.82843 14.5 8 14.5ZM20 14.5C19.1716 14.5 18.5 13.8284 18.5 13C18.5 12.1716 19.1716 11.5 20 11.5C20.8284 11.5 21.5 12.1716 21.5 13C21.5 13.8284 20.8284 14.5 20 14.5Z"/>
+                </svg>
+            </a>
+        </nav>
+        
+        <!-- Iconos derecha -->
+        <div class="header-right">
+            <button class="icon-btn menu-btn" aria-label="Menú">
+                <svg viewBox="0 0 20 20" width="20" height="20">
+                    <path fill="currentColor" d="M10 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+                </svg>
+            </button>
+            <button class="icon-btn messenger-btn" aria-label="Messenger">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor" d="M12 2C6.486 2 2 6.262 2 11.5c0 2.545.98 4.866 2.589 6.573.13.137.166.336.093.51l-.847 2.04c-.12.287.174.556.437.394l2.456-1.494a.515.515 0 0 1 .486-.024 11.04 11.04 0 0 0 3.783.663c5.514 0 10-4.262 10-9.5S17.514 2 12 2zm-1.05 13.417-2.293-2.293a1 1 0 1 1 1.414-1.414l1.586 1.586 3.793-3.793a1 1 0 1 1 1.414 1.414l-4.5 4.5a1 1 0 0 1-1.414 0z"/>
+                </svg>
+            </button>
+            <button class="icon-btn notifications-btn" aria-label="Notificaciones">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor" d="M3 9.5a9 9 0 1 1 18 0v2.927c0 1.827.588 3.62 1.682 5.075l.022.027a1 1 0 0 1-.78 1.624H3.076a1 1 0 0 1-.78-1.624l.022-.027A7.872 7.872 0 0 0 3 12.427V9.5zm5.846 12.25a2.699 2.699 0 0 0 5.308 0H8.846z"/>
+                </svg>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="profile-btn" aria-label="Perfil">
+                <img src="items/img1.png" alt="Tu perfil" class="profile-img-small">
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL 3 COLUMNAS -->
+    <div class="main-container">
+        <!-- COLUMNA IZQUIERDA -->
+        <aside class="sidebar-left">
+            <nav class="left-nav">
+                <a href="#" class="left-nav-item profile-link">
+                    <img src="items/img1.png" alt="Perfil" class="left-profile-img">
+                    <span class="left-nav-text">Daniel Sanchez</span>
+                </a>
+                
+                <a href="#" class="left-nav-item">
+                    <div class="left-icon meta-ai">
+                        <svg viewBox="0 0 36 36" width="36" height="36">
+                            <defs>
+                                <linearGradient id="metaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#0081FB"/>
+                                    <stop offset="100%" style="stop-color:#0064E0"/>
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#metaGradient)" d="M18 2C9.163 2 2 9.163 2 18s7.163 16 16 16 16-7.163 16-16S26.837 2 18 2zm0 28c-6.627 0-12-5.373-12-12S11.373 6 18 6s12 5.373 12 12-5.373 12-12 12z"/>
+                            <path fill="url(#metaGradient)" d="M18 8c-5.514 0-10 4.486-10 10s4.486 10 10 10 10-4.486 10-10S23.514 8 18 8zm-2 14h-2v-6h2v6zm6 0h-2v-3h-2v-3h4v6z"/>
+                        </svg>
+                    </div>
+                    <span class="left-nav-text">Meta AI</span>
+                </a>
+                
+                <a href="#" class="left-nav-item">
+                    <div class="left-icon friends-icon">
+                        <svg viewBox="0 0 36 36" width="36" height="36">
+                            <path fill="#1B74E4" d="M12 8c-3.86 0-7 2.67-7 6s3.14 6 7 6 7-2.67 7-6-3.14-6-7-6zm0 10c-2.757 0-5-1.79-5-4s2.243-4 5-4 5 1.79 5 4-2.243 4-5 4zm13-2c-3.86 0-7 2.67-7 6s3.14 6 7 6 7-2.67 7-6-3.14-6-7-6zm0 10c-2.757 0-5-1.79-5-4s2.243-4 5-4 5 1.79 5 4-2.243 4-5 4zM25 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 2c0-3.31 2.69-6 6-6s6 2.69 6 6-2.69 6-6 6-6-2.69-6-6z"/>
+                        </svg>
+                    </div>
+                    <span class="left-nav-text">Amigos</span>
+                </a>
+                
+                <a href="#" class="left-nav-item">
+                    <div class="left-icon memories-icon">
+                        <svg viewBox="0 0 36 36" width="36" height="36">
+                            <path fill="#A307BA" d="M18 2C9.163 2 2 9.163 2 18s7.163 16 16 16 16-7.163 16-16S26.837 2 18 2zm0 28c-6.627 0-12-5.373-12-12S11.373 6 18 6s12 5.373 12 12-5.373 12-12 12z"/>
+                            <path fill="#A307BA" d="M18 8v10l7 4-1 2-8-4.5V8h2z"/>
+                        </svg>
+                    </div>
+                    <span class="left-nav-text">Recuerdos</span>
+                </a>
+                
+                <a href="#" class="left-nav-item">
+                    <div class="left-icon saved-icon">
+                        <svg viewBox="0 0 36 36" width="36" height="36">
+                            <path fill="#B4325C" d="M23.5 4h-11C10.567 4 9 5.567 9 7.5v23c0 .348.18.672.473.856.293.184.66.21.978.068L18 26.5l7.549 4.924a.998.998 0 0 0 1.451-.924v-23c0-1.933-1.567-3.5-3.5-3.5z"/>
+                        </svg>
+                    </div>
+                    <span class="left-nav-text">Guardado</span>
+                </a>
+                
+                <a href="#" class="left-nav-item">
+                    <div class="left-icon groups-icon">
+                        <svg viewBox="0 0 36 36" width="36" height="36">
+                            <path fill="#1B74E4" d="M7 8c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h22c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2H7zm11 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm-8-4c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3-3-1.34-3-3zm16 0c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3-3-1.34-3-3z"/>
+                        </svg>
+                    </div>
+                    <span class="left-nav-text">Grupos</span>
+                </a>
+                
+                <a href="#" class="left-nav-item">
+                    <div class="left-icon marketplace-icon">
+                        <svg viewBox="0 0 36 36" width="36" height="36">
+                            <path fill="#05D5F4" d="M3 9.5C3 8.67 3.67 8 4.5 8h27c.83 0 1.5.67 1.5 1.5v17c0 .83-.67 1.5-1.5 1.5h-27c-.83 0-1.5-.67-1.5-1.5v-17z"/>
+                            <path fill="white" d="M12 14h4v8h-4v-8zm8 0h4v8h-4v-8z"/>
+                        </svg>
+                    </div>
+                    <span class="left-nav-text">Marketplace</span>
+                </a>
+                
+                <button class="left-nav-item see-more">
+                    <div class="left-icon more-icon">
+                        <svg viewBox="0 0 20 20" width="20" height="20">
+                            <path fill="#050505" d="M10 13a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>
+                            <path fill="#050505" d="M10 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0 1A5 5 0 1 0 10 4a5 5 0 0 0 0 10z"/>
+                            <path fill="#050505" d="M9.5 7a.5.5 0 0 1 .5-.5h.5a.5.5 0 0 1 .5.5v.5a.5.5 0 0 1-.5.5H10a.5.5 0 0 1-.5-.5V7zm0 3a.5.5 0 0 1 .5-.5h.5a.5.5 0 0 1 .5.5v.5a.5.5 0 0 1-.5.5H10a.5.5 0 0 1-.5-.5v-.5zm0 3a.5.5 0 0 1 .5-.5h.5a.5.5 0 0 1 .5.5v.5a.5.5 0 0 1-.5.5H10a.5.5 0 0 1-.5-.5v-.5z"/>
+                        </svg>
+                    </div>
+                    <span class="left-nav-text">Ver más</span>
+                </button>
+            </nav>
+            
+            <!-- Separador -->
+            <div class="sidebar-divider"></div>
+            
+            <!-- Accesos directos -->
+            <div class="shortcuts-section">
+                <h3 class="shortcuts-title">Tus accesos directos</h3>
+                
+                <a href="#" class="shortcut-item">
+                    <img src="https://imgs.crazygames.com/8-ball-pool-wyr_1x1/20251027031134/8-ball-pool-wyr_1x1-cover?format=auto&quality=100&metadata=none&width=1200" alt="Juego" class="shortcut-img">
+                    <span class="shortcut-text">8 Ball Pool</span>
+                </a>
+                
+                <a href="#" class="shortcut-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToCILa0ho4qQyYg6CfKh-_H8wO4CLQ84KolA&s" alt="Página" class="shortcut-img">
+                    <span class="shortcut-text">Programadores Web</span>
+                </a>
+                
+                <a href="#" class="shortcut-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsvOUpi5XFlcyUBPkvj2rgpdFdSkBUFOXzEg&s" alt="Grupo" class="shortcut-img">
+                    <span class="shortcut-text">Diseño UX/UI</span>
+                </a>
+            </div>
+            
+            <!-- Footer links -->
+            <footer class="left-footer">
+                <a href="#">Privacidad</a> · 
+                <a href="#">Condiciones</a> · 
+                <a href="#">Publicidad</a> · 
+                <a href="#">Opciones de anuncios</a> · 
+                <a href="#">Cookies</a> · 
+                <span>Meta © 2024</span>
+            </footer>
+        </aside>
+
+        <!-- FEED CENTRAL -->
+        <main class="main-feed">
+            <!-- Historias/Stories -->
+            <div class="stories-container">
+                <div class="story-card create-story">
+                    <img src="items/img1.png" alt="Crear historia" class="story-img">
+                    <div class="create-story-overlay">
+                        <div class="plus-icon">+</div>
+                    </div>
+                   <div class="story-name" style="position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: #050505; text-shadow: none;">
+            Crear historia
+        </div>
+    
+                </div>
+                
+                <div class="story-card">
+                    <img src="https://scontent.fmex1-6.fna.fbcdn.net/v/t51.82787-15/649500061_18571501615010261_1304803891336966192_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEt833705osx3-QWQLRKDTiP_Y3LCoOHL4_9jcsKg4cvkSBHNSs2piQnldH4ovecbVjyZWrN5nsZOXYriea7QLI&_nc_ohc=GvtNKGqQZh0Q7kNvwGjvGpw&_nc_oc=AdkV7WFoAOSfovel2wEa20Gi1cQ6BVHPb9MT-E6cdddDdbgZlPEinqU1KcB4hHjoqTk&_nc_zt=23&_nc_ht=scontent.fmex1-6.fna&_nc_gid=dE6xu4lti4ZjSkar1W_Cqg&_nc_ss=8&oh=00_AfxWGzh1_M9kSRW8z3KfvMIDpeugNworlUg1wIwaLwZLUQ&oe=69B91DFA" alt="Historia" class="story-img">
+                    <div class="story-gradient"></div>
+                    <img src="https://scontent.fmex1-5.fna.fbcdn.net/v/t51.82787-15/649234578_18571501624010261_4146723584846171112_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeGuHmdpAy0t9Zpb47OUnTOJtsj0Y7g1a3G2yPRjuDVrcas95WN3m1UERf8BHMVVaRc56bc292KBm5-szd_PfEKE&_nc_ohc=V4iL9Hygd9kQ7kNvwFUwJW-&_nc_oc=AdlgQp9uxg8JUAwpoCA42BaGmuhI0X0ff8Fl55Qo201BlaKCmn5C0R1LHxuOpV4sK3g&_nc_zt=23&_nc_ht=scontent.fmex1-5.fna&_nc_gid=bJ2nsoaHYj4Ek2dgkiW8gw&_nc_ss=8&oh=00_AfxelEHx2Jwy0QhFTXUIe-SIGDc0dXXryF-fxHPDKmSsOg&oe=69B91CF1" alt="Amigo" class="story-avatar">
+                    <span class="story-name">María García</span>
+                </div>
+                
+                <div class="story-card">
+                    <img src="https://scontent.fmex1-6.fna.fbcdn.net/v/t39.30808-6/646351512_10239715663214082_1941307107097108395_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFzrYA9HtPo2h20uUepYyXvuNx_rSMuOeO43H-tIy454w0ttnqa-05EuNHyTyfgfsTxjQW02x7Tp78-Y_Fus3-m&_nc_ohc=xRmjAkiXqJoQ7kNvwF0uOYr&_nc_oc=Adm70qh08167Opi3UJbXyH9LvFRekaxGYfKOo_AGhvcuv3QSeUil9kmadOlUXSmjsCE&_nc_zt=23&_nc_ht=scontent.fmex1-6.fna&_nc_gid=NANE_KKg3leCYw51bm_FKA&_nc_ss=8&oh=00_AfzYygfyeSVuh3BbtYcjrzV_9KsSA9xCIE2HW2E2glma9w&oe=69B906F9" alt="Historia" class="story-img">
+                    <div class="story-gradient"></div>
+                    <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/466746389_10233185400921606_3091762694159789723_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeF5L7cZfR6T98kKSw4q7-ewEgepEl7ZnEYSB6kSXtmcRun26_NpO2wH8Uyi3GxOMgv6rHG8_b4ocLCXrkBsYGYL&_nc_ohc=7-b6ZZBUT2AQ7kNvwG_aNZ0&_nc_oc=AdkZWWl3PDRe6wB_CzemPPC7SZrS5XcKhYzGr86OGtfhiBkJJsyO3TzhbOM0GUwY0eE&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=jlL2PAwCNbnwnh3NDqoTgQ&_nc_ss=8&oh=00_Afx0myj4FxoFD02RCZsartFUZ_JofKnwGKIktgZfc_9VZA&oe=69B90A73" alt="Amigo" class="story-avatar">
+                    <span class="story-name">Abraham Gomez</span>
+                </div>
+                
+                <div class="story-card">
+                    <img src="https://scontent.fmex1-2.fna.fbcdn.net/v/t39.30808-6/506640131_1436520047383318_5239722057422855675_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=53a332&_nc_eui2=AeENQQ9eOhsqyKKG0VzkyDBMZGb9munOM4tkZv2a6c4zixYEjur1J45uDnXQRbmZdl3AAN6UjvpyahBfBbIO_1yX&_nc_ohc=z9JFiOBRaEwQ7kNvwEBrQiP&_nc_oc=AdlL9BZEB_312PbRdN8b9_dsmW-Vr1QCYvf6kDcroIvBxHLBGR1LNzPdip9zAktjknU&_nc_zt=23&_nc_ht=scontent.fmex1-2.fna&_nc_gid=1R4ApwyifXTrK49m3huvEg&_nc_ss=8&oh=00_AfwM1lUw4ib5fESgU4eCaKTmMDKoe9rBcDXih2wnB8fSDg&oe=69B90705" alt="Historia" class="story-img">
+                    <div class="story-gradient"></div>
+                    <img src="https://scontent.fmex1-6.fna.fbcdn.net/v/t39.30808-6/594757642_1571587540543234_8262918527292877512_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHtC59rLUnEdFGNvmk6yGgEz15TEkIzEoPPXlMSQjMSg7A0K6kLFo3ArNY_qX9ICKu01Utep9ql7YkFXoKHsH0-&_nc_ohc=kWzYakUciB0Q7kNvwHiTl81&_nc_oc=AdlRkhQnnMYaT3gJ-6f0_0ZdQ_d0gvnhN-0yi6fYUnKZnYHJNOgucDhOEtvID9to4TE&_nc_zt=23&_nc_ht=scontent.fmex1-6.fna&_nc_gid=xNgOZejjcKTmWaNp7Q98hQ&_nc_ss=8&oh=00_AfyP8fswqX3YuqHaMjJI-xY7nkF6AQTfE8o7bWb3XD0saw&oe=69B92636" alt="Amigo" class="story-avatar">
+                    <span class="story-name">Adair Munoz</span>
+                </div>
+                
+                <div class="story-card">
+                    <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/604853956_25559878920368708_3681373950680755535_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeHwhUydJDOLFjKKDDmavv1iqPDgalcC9dSo8OBqVwL11GvQUmWNmC-DnviBrjlml7XoY6nNN4yZBgFsxXkBgHVw&_nc_ohc=xRu1VIP9I0EQ7kNvwHL1wpW&_nc_oc=AdnWkGJ7sWH22PZYxUf_OhU_org2voL4-XMpB2Zcrqay63tGdo4Zczl9Epo2c3_VngM&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=HV9kdiwH0YBRLGf7vDUVfQ&_nc_ss=8&oh=00_AfzUk8G2VoKGs3hsFmNWXbrRsqqXGZv_gQvgbfmu74AFpQ&oe=69B935CF" alt="Historia" class="story-img">
+                    <div class="story-gradient"></div>
+                    <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/618868159_25810858311937433_2000203176503616851_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHMXXImbmk8wwOyu-93KZ5h0ONjRpA5h6vQ42NGkDmHqzcv8-sBkc9UlWmU8UcdBJroTCjdOe-ETBap_esRS_Fv&_nc_ohc=YGEgfC0WP_cQ7kNvwHtuQ7T&_nc_oc=AdkecBHepCLNynZicb3n3HnvvxmNrigeKU8PtPhe-Us4jSywxX6BqpTv-wRqK920D0c&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=hHmNDFJYF4SvplH8Vnw-XQ&_nc_ss=8&oh=00_AfwzUyu95_j7II_lrpevWrE7KDNDThWfjwmpMfns52y-iw&oe=69B91D88" alt="Amigo" class="story-avatar">
+                    <span class="story-name">Alejandro Gomez</span>
+                </div>
+            </div>
+
+            <!-- Caja de crear publicación -->
+            <div class="create-post-box">
+                <div class="create-post-top">
+                    <img src="items/img1.png" alt="Perfil" class="post-profile-img">
+                    <button class="post-input-btn">¿Qué estás pensando, Tu Nombre?</button>
+                </div>
+                <div class="create-post-divider"></div>
+                <div class="create-post-actions">
+                    <button class="post-action">
+                        <svg viewBox="0 0 24 24" width="24" height="24" class="action-icon live">
+                            <path fill="#F3425F" d="M14 10.25a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
+                            <path fill="#F3425F" d="M14 3.75a8.25 8.25 0 1 0 0 16.5 8.25 8.25 0 0 0 0-16.5zM2.75 12a11.25 11.25 0 1 1 22.5 0 11.25 11.25 0 0 1-22.5 0z"/>
+                        </svg>
+                        <span>Video en vivo</span>
+                    </button>
+                    <button class="post-action">
+                        <svg viewBox="0 0 24 24" width="24" height="24" class="action-icon photo">
+                            <path fill="#45BD62" d="M18 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12zm0 2H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zm-3 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+                        </svg>
+                        <span>Foto/video</span>
+                    </button>
+                    <button class="post-action">
+                        <svg viewBox="0 0 24 24" width="24" height="24" class="action-icon feeling">
+                            <path fill="#F7B928" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-3-7a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm6 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm-7.5 3.5a4.25 4.25 0 0 1 7.5 0 .75.75 0 0 1-1.35.67 2.75 2.75 0 0 0-4.8 0 .75.75 0 0 1-1.35-.67z"/>
+                        </svg>
+                        <span>Sentimiento/actividad</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Publicación 1: Con imagen -->
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="post-author">
+                        <img src="https://scontent.fmex1-2.fna.fbcdn.net/v/t39.30808-6/544623195_1352585706241995_4289230467838831212_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHXPHV5skQUyW82ktgUhfZf2srtl4dLrsrayu2Xh0uuyoG3VupHDeEx_XTf4QdoxMyPMcKO4OQB6rQrBlrhReSi&_nc_ohc=dFZzaUSrn94Q7kNvwH7nBHJ&_nc_oc=AdkrXZFIiWExu8c2RzzwLchs-sZQM3WrTrI1H4vQaDr1U7VNcdfiZstTTShyWJ1sjp0&_nc_zt=23&_nc_ht=scontent.fmex1-2.fna&_nc_gid=R23nDpNL0Qf0Q2_WR3x1EA&_nc_ss=8&oh=00_AfxhGfRrKaSxJ-zULUr9wyYy47xeJRRvLvAJktvpyA45FA&oe=69B91F0E" alt="Autor" class="author-img">
+                        <div class="author-info">
+                            <h4 class="author-name">Yo ingeniero</h4>
+                            <span class="post-time">2 h · <i class="privacy-icon">🌎</i></span>
+                        </div>
+                    </div>
+                    <button class="post-options">···</button>
+                </div>
+                <div class="post-content">
+                    <p class="post-text">El eyector de SIM después de su primer uso 🫡</p>
+                    <img src="https://scontent.fmex36-1.fna.fbcdn.net/v/t39.30808-6/650792190_1258769519772422_6960257628849441495_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFmgG2bDdLBnRSZDf2y3LM3UMul-T89ahtQy6X5Pz1qGy41tA1Qw5gH9l3Lx1lSzz23A1apKQfwVvkrNbzldgRz&_nc_ohc=P8SOwOp4_oMQ7kNvwECoeWt&_nc_oc=Admyyh5MAa7-ZpjBQqzRm_3uwRKdVRCgiJRtbckKFE7ntQrf4JZFvFtfFXlrGBTvz2c&_nc_zt=23&_nc_ht=scontent.fmex36-1.fna&_nc_gid=YE2UxW6U21bp8Ws41NG34g&_nc_ss=8&oh=00_Afy-u8-FHvQRpuL1-2JK77dCYoKqUJaa-ggumckLZpmx2w&oe=69BA39B7    " alt="Publicación" class="post-image">
+                </div>
+                <div class="post-stats">
+                    <div class="reactions">
+                        <span class="reaction-icons">👍❤️😂</span>
+                        <span class="reactions-count">128</span>
+                    </div>
+                    <div class="comments-shares">
+                        <span>23 comentarios</span>
+                        <span>5 veces compartido</span>
+                    </div>
+                </div>
+                <div class="post-actions-bar">
+                    <button class="post-action-btn like">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M16 13h-6v-2h6v2zm0-4h-6V7h6v2zm-5 9H5V4h6v2H7v10h4v2zm9 0h-6v-2h4V7h-4V5h6v10z"/>
+                        </svg>
+                        Me gusta
+                    </button>
+                    <button class="post-action-btn comment">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M7.75 18.973h-.5A3.252 3.252 0 0 1 4 15.723v-8.5a3.25 3.25 0 0 1 3.25-3.25h9.5A3.25 3.25 0 0 1 20 7.223v8.5a3.25 3.25 0 0 1-3.25 3.25H12.5l-3.86 2.588a.75.75 0 0 1-1.14-.643v-1.945z"/>
+                        </svg>
+                        Comentar
+                    </button>
+                    <button class="post-action-btn share">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM6 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM7.318 13.683l7.364-4.026a1 1 0 0 1 .956 1.76l-7.364 4.026a1 1 0 0 1-.956-1.76zm.956-2.926a1 1 0 0 0-.956 1.76l7.364 4.026a1 1 0 0 0 .956-1.76l-7.364-4.026z"/>
+                        </svg>
+                        Compartir
+                    </button>
+                </div>
+            </article>
+
+            <!-- Publicación 2: Anuncio/Sugerencia -->
+            <article class="post-card sponsored">
+                <div class="post-header">
+                    <div class="post-author">
+                        <img src="items/img.OFAJjiEH5qsHo77r9dY64gHaEK" alt="Marca" class="author-img">
+                        <div class="author-info">
+                            <h4 class="author-name">Nike Official</h4>
+                            <span class="post-time patrocinado">Patrocinado · <i class="privacy-icon">🌎</i></span>
+                        </div>
+                    </div>
+                    <button class="post-options">···</button>
+                </div>
+                <div class="post-content">
+                    <p class="post-text">¡Nueva colección disponible ahora! Descubre los últimos lanzamientos. 🔥👟</p>
+                    <div class="ad-image-container">
+                        <img src="items/pubnike.jpg" alt="Anuncio" class="post-image">
+                        <div class="ad-overlay">
+                            <button class="shop-now-btn">Comprar ahora</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-actions-bar">
+                    <button class="post-action-btn like">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M16 13h-6v-2h6v2zm0-4h-6V7h6v2zm-5 9H5V4h6v2H7v10h4v2zm9 0h-6v-2h4V7h-4V5h6v10z"/>
+                        </svg>
+                        Me gusta
+                    </button>
+                    <button class="post-action-btn comment">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M7.75 18.973h-.5A3.252 3.252 0 0 1 4 15.723v-8.5a3.25 3.25 0 0 1 3.25-3.25h9.5A3.25 3.25 0 0 1 20 7.223v8.5a3.25 3.25 0 0 1-3.25 3.25H12.5l-3.86 2.588a.75.75 0 0 1-1.14-.643v-1.945z"/>
+                        </svg>
+                        Comentar
+                    </button>
+                    <button class="post-action-btn share">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM6 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM7.318 13.683l7.364-4.026a1 1 0 0 1 .956 1.76l-7.364 4.026a1 1 0 0 1-.956-1.76zm.956-2.926a1 1 0 0 0-.956 1.76l7.364 4.026a1 1 0 0 0 .956-1.76l-7.364-4.026z"/>
+                        </svg>
+                        Compartir
+                    </button>
+                </div>
+            </article>
+
+            <!-- Reels Section -->
+            <div class="reels-section">
+                <div class="reels-header">
+                    <h3>Reels</h3>
+                    <a href="#" class="create-reel">Crear</a>
+                </div>
+                <div class="reels-container">
+                    <div class="reel-card">
+                        <video class="reel-video" poster="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnJtc2VtcTdqd3JjdmZtc2xxaDZtam56NjExNmM1OGJpeXkxZ3liMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZuHYyLfbWpPeo/giphy.gif"></video>
+                        <div class="reel-info">
+                            <img src="items/img1.png" alt="Autor" class="reel-author-img">
+                            <span class="reel-views">45K views</span>
+                        </div>
+                    </div>
+                    <div class="reel-card">
+                        <video class="reel-video" poster="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2xxajIzbzMyaXhtc2RiaWptbHhoZDk0a2RtbDVmcmF2aHFrNGlqaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Vbu9Ud0Z6ibwjxTZYQ/giphy.gif"></video>
+                        <div class="reel-info">
+                            <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/438034925_2369336183255455_2401912446341422275_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeF3XEF6xafK5aUEH9bPbAoFkihmpTOoIsCSKGalM6giwMuMcPtScFxTgmKs1qjI8HR7qZnvC3yi2GgWaMybb-5X&_nc_ohc=Ed7wBGRceSYQ7kNvwGEb5L3&_nc_oc=AdlhBlTelharozQeH0rcXJz7yAlUJi8iSGuN2IFR4kOmieWoadGamr_PRpO-m-2C2Qw&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=_tmyZO046svZK4zdIBqCWA&_nc_ss=8&oh=00_Afxfq2D2Xq-S7-1mHVG-6tkud7yK0ChlFT9VR-jY1dC3Uw&oe=69B91305" alt="Autor" class="reel-author-img">
+                            <span class="reel-views">128K views</span>
+                        </div>
+                    </div>
+                    <div class="reel-card">
+                        <video class="reel-video" poster="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZWs2YXAwd3F3andtZ3VkaWNkN2I2bHU4dXFycnU0dmMwOTRoNW41eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3XTiXBvfDRPgI/giphy.gif"></video>
+                        <div class="reel-info">
+                            <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/480962771_645945514631277_5098004286407697222_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeE36UkSIoT_j5UXDFsVhgMHudFoIMnkbXu50WggyeRtewnVcQT1ABIJbpo3ADCRtp4hBlnqLdxiTdEvSR7Ezqv-&_nc_ohc=rU0ULJkNsVQQ7kNvwHsMvNU&_nc_oc=AdnldFwxO4Bgq6wnkcH2osjByLhadyO3F9kAD8n3o1uzfFu2oWQngI2MXOucbW9A_Bc&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=DRLvZmx4HDwgZKXsY6UQhw&_nc_ss=8&oh=00_AfxbwYjVzKqSwl_sD1wxnEfN56MFMg4DCXt7yOY6ZCNAyw&oe=69B93101" alt="Autor" class="reel-author-img">
+                            <span class="reel-views">89K views</span>
+                        </div>
+                    </div>
+                    <div class="reel-card">
+                        <video class="reel-video" poster="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGh2bHJnN3dvbGExb2pqa21uYzJ5aGNsdHVydjExOGt3cTh2YnUyaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/REYDqL9o0EdVIPGf9d/giphy.gif"></video>
+                        <div class="reel-info">
+                            <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/438034925_2369336183255455_2401912446341422275_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeF3XEF6xafK5aUEH9bPbAoFkihmpTOoIsCSKGalM6giwMuMcPtScFxTgmKs1qjI8HR7qZnvC3yi2GgWaMybb-5X&_nc_ohc=Ed7wBGRceSYQ7kNvwGEb5L3&_nc_oc=AdlhBlTelharozQeH0rcXJz7yAlUJi8iSGuN2IFR4kOmieWoadGamr_PRpO-m-2C2Qw&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=_tmyZO046svZK4zdIBqCWA&_nc_ss=8&oh=00_Afxfq2D2Xq-S7-1mHVG-6tkud7yK0ChlFT9VR-jY1dC3Uw&oe=69B91305" alt="Autor" class="reel-author-img">
+                            <span class="reel-views">128K views</span>
+                        </div>
+                    </div>
+                    <div class="reel-card">
+                        <video class="reel-video" poster="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2YzOXUwZWdubXZhNzdrOGl0eDRvc3U0ejNyZHYxMGpva3MzNDV0ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/6V9Iteyt4A1AVxZsIF/giphy.gif"></video>
+                        <div class="reel-info">
+                            <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/438034925_2369336183255455_2401912446341422275_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeF3XEF6xafK5aUEH9bPbAoFkihmpTOoIsCSKGalM6giwMuMcPtScFxTgmKs1qjI8HR7qZnvC3yi2GgWaMybb-5X&_nc_ohc=Ed7wBGRceSYQ7kNvwGEb5L3&_nc_oc=AdlhBlTelharozQeH0rcXJz7yAlUJi8iSGuN2IFR4kOmieWoadGamr_PRpO-m-2C2Qw&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=_tmyZO046svZK4zdIBqCWA&_nc_ss=8&oh=00_Afxfq2D2Xq-S7-1mHVG-6tkud7yK0ChlFT9VR-jY1dC3Uw&oe=69B91305" alt="Autor" class="reel-author-img">
+                            <span class="reel-views">128K views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sugerencia de amigos -->
+            <div class="friend-suggestions">
+                <div class="suggestions-header">
+                    <h3>Personas que quizás conozcas</h3>
+                    <a href="#">Ver todo</a>
+                </div>
+                <div class="suggestions-grid">
+                    <div class="suggestion-card">
+                        <button class="remove-suggestion">×</button>
+                        <img src="https://scontent.fmex1-2.fna.fbcdn.net/v/t39.30808-6/529623276_3024202131090853_3271564353722414665_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeG5F8MRriR_g9ltFEJuX-fk8Wj2sIplkjPxaPawimWSMxAiQMDGIUei-nL5fiXuxLVdGOsUsjgSEz--3xUwszS0&_nc_ohc=CMXBHx2vCjUQ7kNvwHmJ8hl&_nc_oc=AdlcUk1QZZ8jD3P_cIG8zuQo3D5thdp0Czd2Ese8Fcw1IuFeYkLHLa1VcgaxeDvRnyQ&_nc_zt=23&_nc_ht=scontent.fmex1-2.fna&_nc_gid=Jp-_ZPotvV22XJEhNSxnpA&_nc_ss=8&oh=00_AfyIn_MU0rPotec_m3aI2huR-Kt6B9XxGmP0u1kkNDuJdA&oe=69B935DA" alt="Sugerencia" class="suggestion-img">
+                        <h4 class="suggestion-name">Gaby Altamirano</h4>
+                        <span class="mutual-friends">3 amigos en común</span>
+                        <button class="add-friend-btn">Agregar</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <button class="remove-suggestion">×</button>
+                        <img src="https://scontent.fmex1-5.fna.fbcdn.net/v/t39.30808-6/608139837_2139405576825302_8797114208776437823_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeGZ94NBjwpOKNEElz7pmSm926N5EP7kjEXbo3kQ_uSMRZauZWh1pU9zv6pk9r_K_IafwIkdfBKFls5v6GQIFss9&_nc_ohc=h6eZm7SaN_sQ7kNvwEIcyZt&_nc_oc=AdmXNMys4SABEpvYWJ_MAokPxZnmsjArEPdLB1P_WGy0T_2IapyrEkgEcJlX9SXGYnE&_nc_zt=23&_nc_ht=scontent.fmex1-5.fna&_nc_gid=EgjlG0svxXjDA4WwSgVYRQ&_nc_ss=8&oh=00_Afwv7gtXGOQWBoZxAsIV0to6mI3iABkTWdnkjNHH-UDLxA&oe=69B9254C" alt="Sugerencia" class="suggestion-img">
+                        <h4 class="suggestion-name">MD Eizabeth</h4>
+                        <span class="mutual-friends">5 amigos en común</span>
+                        <button class="add-friend-btn">Agregar</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <button class="remove-suggestion">×</button>
+                        <img src="https://scontent.fmex1-6.fna.fbcdn.net/v/t39.30808-6/458613250_1570213443900551_7071796035313761621_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeGe2Px_Rxz5bo94sBupkgzpEyyON_qatQ4TLI43-pq1Dnlxe58PqgyLZsbHUBdIsP2_ymeWUrSNMDvujqCvhLZM&_nc_ohc=LqKnFHXMwDwQ7kNvwEsk4WX&_nc_oc=Adnvm1ArmnTsm_BuocWVJ1hFIiDyv3pGHevbCulolJ33hcLRSTPc4RDubkDRcdnThrQ&_nc_zt=23&_nc_ht=scontent.fmex1-6.fna&_nc_gid=QFpblBX-8LAiXxa9rCpA7Q&_nc_ss=8&oh=00_Afyp2f1NBh_tGhhWA8LGYpRKLaMKhlBYnC0ysMHt8q8Z2Q&oe=69B910EC" alt="Sugerencia" class="suggestion-img">
+                        <h4 class="suggestion-name">Jose Angel</h4>
+                        <span class="mutual-friends">5 amigos en común</span>
+                        <button class="add-friend-btn">Agregar</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <button class="remove-suggestion">×</button>
+                        <img src="https://scontent.fmex1-2.fna.fbcdn.net/v/t1.6435-9/78262534_3018545724841619_885887904457424896_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeGk8QoJStySrckkaIB5JjoNDpnd3sH_ckoOmd3ewf9ySujrBnnozkbpjLPui9rla5i_H3tQ5b77hf6jU-CfGbAD&_nc_ohc=TiKEcA4C014Q7kNvwEceyqW&_nc_oc=AdnACslmKm_fJhhurLO49cboWlPvYIc_j2ehHHB2nY_KrATogMi_4wcngoW4Jm5ZES4&_nc_zt=23&_nc_ht=scontent.fmex1-2.fna&_nc_gid=j-js7RKLmexB3SQzw5ChNQ&_nc_ss=8&oh=00_AfxQeul-sNOoQWkPOOUvevdjunmjKd8b3vh9jNt5EPe2gw&oe=69DAB946" alt="Sugerencia" class="suggestion-img">
+                        <h4 class="suggestion-name">Rodrigo Cruz</h4>
+                        <span class="mutual-friends">5 amigos en común</span>
+                        <button class="add-friend-btn">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Publicación 3: Solo texto -->
+             <article class="post-card">
+                <div class="post-header">
+                    <div class="post-author">
+                        <img src="https://scontent.fmex36-1.fna.fbcdn.net/v/t39.30808-6/274608011_5500378556656531_6872741084498901393_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeGQGYPkJZGbPY_9S6XI7UrNP4IPaYFy1NI_gg9pgXLU0pDYbpg2UiYBkQK_Wtx1_ZUX7k6Bc4HbKo_L3buxVPGD&_nc_ohc=Rrnzxie77AgQ7kNvwFGrO2V&_nc_oc=Adl8mee9NnQksMZ-nm87_AKx6K758DSR9SMISeSFp8me1dNsPK7NQ73hmYydqIW0RRc&_nc_zt=23&_nc_ht=scontent.fmex36-1.fna&_nc_gid=GhFEF6QIC7RwvM2UtXSyug&_nc_ss=8&oh=00_AfyWBiA5Q6_F8J_9JN0a45h1ovTymG-5PtK8AS_Y2sPR1w&oe=69B9F38F" alt="Autor" class="author-img">
+                        <div class="author-info">
+                            <h4 class="author-name">3B</h4>
+                            <span class="post-time">2 h · <i class="privacy-icon">🌎</i></span>
+                        </div>
+                    </div>
+                    <button class="post-options">···</button>
+                </div>
+                <div class="post-content">
+                    <p class="post-text">Puro pinche 3B.<br>(jose volvio a mermar una tarima de leche y se comio el jamon)</p>
+                    <img src="https://scontent.fmex1-5.fna.fbcdn.net/v/t39.30808-6/539591134_10238503117141907_495160865074701830_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEMqr8NIJMhXdFffQLT6NX0HAN_w6-PAFAcA3_Dr48AUD_nY-hZmVTwMBtKz3yOQ7IL2MTjKzmELBgyfthXJdFk&_nc_ohc=EM14W7kgGIsQ7kNvwHTK2TR&_nc_oc=AdnpJm0tgj7cczWbv4-z9ZX0vBI1IeIfIYTOdddMKpqlJ7pEx8yd0uTTF2c2ecyhWjU&_nc_zt=23&_nc_ht=scontent.fmex1-5.fna&_nc_gid=cYphVJZFHhtZOrzscCW28A&_nc_ss=8&oh=00_Afw7OtttN3LY8ULl4myC5ZYSXY3QOx5pG7m10tHWnPjpeA&oe=69B92263" alt="Publicación" class="post-image">
+                </div>
+                <div class="post-stats">
+                    <div class="reactions">
+                        <span class="reaction-icons">👍❤️😂</span>
+                        <span class="reactions-count">128</span>
+                    </div>
+                    <div class="comments-shares">
+                        <span>23 comentarios</span>
+                        <span>5 veces compartido</span>
+                    </div>
+                </div>
+                <div class="post-actions-bar">
+                    <button class="post-action-btn like">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M16 13h-6v-2h6v2zm0-4h-6V7h6v2zm-5 9H5V4h6v2H7v10h4v2zm9 0h-6v-2h4V7h-4V5h6v10z"/>
+                        </svg>
+                        Me gusta
+                    </button>
+                    <button class="post-action-btn comment">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M7.75 18.973h-.5A3.252 3.252 0 0 1 4 15.723v-8.5a3.25 3.25 0 0 1 3.25-3.25h9.5A3.25 3.25 0 0 1 20 7.223v8.5a3.25 3.25 0 0 1-3.25 3.25H12.5l-3.86 2.588a.75.75 0 0 1-1.14-.643v-1.945z"/>
+                        </svg>
+                        Comentar
+                    </button>
+                    <button class="post-action-btn share">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM6 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM7.318 13.683l7.364-4.026a1 1 0 0 1 .956 1.76l-7.364 4.026a1 1 0 0 1-.956-1.76zm.956-2.926a1 1 0 0 0-.956 1.76l7.364 4.026a1 1 0 0 0 .956-1.76l-7.364-4.026z"/>
+                        </svg>
+                        Compartir
+                    </button>
+                </div>
+            </article>
+        </main>
+
+        <!-- COLUMNA DERECHA -->
+        <aside class="sidebar-right">
+            <!-- Sponsored/Anuncios pequeños -->
+            <div class="sponsored-section">
+                <h3 class="right-section-title">Patrocinado</h3>
+                <a href="#" class="sponsored-item">
+                    <img src="items/web.l7g6GEmFwsiPQaDwBoyyegHaEK" alt="Patrocinado" class="sponsored-img">
+                    <div class="sponsored-info">
+                        <h4>Curso de Programación Web</h4>
+                        <span>codecademy.com</span>
+                    </div>
+                </a>
+                <a href="#" class="sponsored-item">
+                    <img src="items/ofertas.p-_tixjJBTMhs3y2y0pI2AHaEK" alt="Patrocinado" class="sponsored-img">
+                    <div class="sponsored-info">
+                        <h4>Ofertas en Tecnología</h4>
+                        <span>amazon.com</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Contactos -->
+            <div class="contacts-section">
+                <div class="contacts-header">
+                    <h3 class="right-section-title">Contactos</h3>
+                    <div class="contacts-actions">
+                        <button class="contact-action" title="Nueva llamada">
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="#65676b" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                            </svg>
+                        </button>
+                        <button class="contact-action" title="Buscar">
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="#65676b" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                            </svg>
+                        </button>
+                        <button class="contact-action" title="Opciones">
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="#65676b" d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <ul class="contacts-list">
+                    <li class="contact-item">
+                        <div class="contact-avatar-wrapper">
+                            <img src="items/img.jpeg" alt="Contacto" class="contact-avatar">
+                            <span class="online-indicator"></span>
+                        </div>
+                        <span class="contact-name">Ana Martínez</span>
+                    </li>
+                    <li class="contact-item">
+                        <div class="contact-avatar-wrapper">
+                            <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/438034925_2369336183255455_2401912446341422275_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeF3XEF6xafK5aUEH9bPbAoFkihmpTOoIsCSKGalM6giwMuMcPtScFxTgmKs1qjI8HR7qZnvC3yi2GgWaMybb-5X&_nc_ohc=Ed7wBGRceSYQ7kNvwGEb5L3&_nc_oc=AdlhBlTelharozQeH0rcXJz7yAlUJi8iSGuN2IFR4kOmieWoadGamr_PRpO-m-2C2Qw&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=jKEIVf445CthL3jDG2JTiQ&_nc_ss=8&oh=00_AfxMv5ITJTGjPoSTWsG2vt9QGGp95XDX3yXSfE636fPKpg&oe=69B98385" alt="Contacto" class="contact-avatar">
+                            <span class="online-indicator"></span>
+                        </div>
+                        <span class="contact-name">Carlos López</span>
+                    </li>
+                    <li class="contact-item">
+                        <div class="contact-avatar-wrapper">
+                            <img src="https://scontent.fmex1-6.fna.fbcdn.net/v/t39.30808-1/594757642_1571587540543234_8262918527292877512_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=105&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeHtC59rLUnEdFGNvmk6yGgEz15TEkIzEoPPXlMSQjMSg7A0K6kLFo3ArNY_qX9ICKu01Utep9ql7YkFXoKHsH0-&_nc_ohc=kWzYakUciB0Q7kNvwHiTl81&_nc_oc=AdlRkhQnnMYaT3gJ-6f0_0ZdQ_d0gvnhN-0yi6fYUnKZnYHJNOgucDhOEtvID9to4TE&_nc_zt=24&_nc_ht=scontent.fmex1-6.fna&_nc_gid=-CWtLGrd-9dJdkTXiMZVbg&_nc_ss=8&oh=00_Afy0Evt4Oo1giZmtoDP09DW6DkGWKeC88djsWEP0-XcZkg&oe=69B96778" alt="Contacto" class="contact-avatar">
+                            <span class="online-indicator away"></span>
+                        </div>
+                        <span class="contact-name">Adair Munoz</span>
+                    </li>
+                    <li class="contact-item">
+                        <div class="contact-avatar-wrapper">
+                            <img src="https://scontent.fmex1-6.fna.fbcdn.net/v/t39.30808-6/458613250_1570213443900551_7071796035313761621_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeGe2Px_Rxz5bo94sBupkgzpEyyON_qatQ4TLI43-pq1Dnlxe58PqgyLZsbHUBdIsP2_ymeWUrSNMDvujqCvhLZM&_nc_ohc=LqKnFHXMwDwQ7kNvwEsk4WX&_nc_oc=Adnvm1ArmnTsm_BuocWVJ1hFIiDyv3pGHevbCulolJ33hcLRSTPc4RDubkDRcdnThrQ&_nc_zt=23&_nc_ht=scontent.fmex1-6.fna&_nc_gid=huF-csJNhMsbl4pJzyXjBA&_nc_ss=8&oh=00_AfxpKOh25LVc51Gx1lXz63R5R7iMnpzu39yu7copzNRNDA&oe=69B9816C" alt="Contacto" class="contact-avatar">
+                            <span class="online-indicator"></span>
+                        </div>
+                        <span class="contact-name">Jose angel</span>
+                    </li>
+                    <li class="contact-item">
+                        <div class="contact-avatar-wrapper">
+                            <img src="https://scontent.fmex1-1.fna.fbcdn.net/v/t39.30808-6/438096314_2838160666341115_6137002228180584240_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHzJ52y0Yo-XpuJFohC6a6naxTx6udHnY1rFPHq50edjZsAZCMbodT_SV2Z4x6YV1qwIsux-0qfgq_b1lpSYDJO&_nc_ohc=ue5So8_mC5MQ7kNvwE6Mh3r&_nc_oc=AdldktLBl90M8bKpRnuJEU-gXIGSiPaRf6brtx3x6YQ_HJe8iw4UAUDtsJoJ6FaZTNk&_nc_zt=23&_nc_ht=scontent.fmex1-1.fna&_nc_gid=Yxq6Ej0_ZdSONTQqJYgnwg&_nc_ss=8&oh=00_Afz7ke5USkG-keR8MgR8h4ggq2r1VXlmh9olRbWBH4a8nA&oe=69B97367" alt="Contacto" class="contact-avatar">
+                            <span class="online-indicator offline"></span>
+                        </div>
+                        <span class="contact-name">Brayan EA</span>
+                    </li>
+                    <li class="contact-item">
+                        <div class="contact-avatar-wrapper">
+                            <img src="https://scontent.fmex1-2.fna.fbcdn.net/v/t1.6435-9/78262534_3018545724841619_885887904457424896_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeGk8QoJStySrckkaIB5JjoNDpnd3sH_ckoOmd3ewf9ySujrBnnozkbpjLPui9rla5i_H3tQ5b77hf6jU-CfGbAD&_nc_ohc=TiKEcA4C014Q7kNvwEceyqW&_nc_oc=AdnACslmKm_fJhhurLO49cboWlPvYIc_j2ehHHB2nY_KrATogMi_4wcngoW4Jm5ZES4&_nc_zt=23&_nc_ht=scontent.fmex1-2.fna&_nc_gid=s7XnS5m84TSXDfvOlXICww&_nc_ss=8&oh=00_AfwbdYtKTA_2z4Cnh1r9skkuBkCwDlPfgyoZNsEr2t6Xfw&oe=69DB29C6" alt="Contacto" class="contact-avatar">
+                            <span class="online-indicator"></span>
+                        </div>
+                        <span class="contact-name">Olguin Cruz</span>
+                    </li>
+                    <li class="contact-item">
+                        <div class="contact-avatar-wrapper">
+                            <img src="https://scontent.fmex1-4.fna.fbcdn.net/v/t39.30808-6/453540084_7569962449774660_9018255854279961655_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHko2sC_oLkq8urx40bWyBUbVBA49S0xAhtUEDj1LTECC6OShcOpJEysT0w8OD8cs-yjE4BV7x8yAH4v_i3GEKz&_nc_ohc=l7qYtAfBJhkQ7kNvwHBlORi&_nc_oc=AdlgxhFXW1V2I_xXX4gylW7OJ92-tYpJhJ0w4zJYZ1SjSRGlP8hVtQHnBisVsI3IBys&_nc_zt=23&_nc_ht=scontent.fmex1-4.fna&_nc_gid=tFypM3iWFikZTgTS_J8usQ&_nc_ss=8&oh=00_AfzNIw5MUGrym6MD1AxEfoFhnnsubEe6yFi0GP-b7KjH3g&oe=69B96E33" alt="Contacto" class="contact-avatar">
+                            <span class="online-indicator away"></span>
+                        </div>
+                        <span class="contact-name">Edaurdo Sanchez</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Conversaciones grupales -->
+            <div class="group-conversations">
+                <h3 class="right-section-title">Conversaciones grupales</h3>
+                <a href="#" class="group-chat-item">
+                    <div class="group-avatar">
+                        <img src="/img/group-chat1.jpg" alt="Grupo">
+                        <img src="/img/group-chat2.jpg" alt="Grupo" class="group-avatar-overlay">
+                    </div>
+                    <span class="group-name">Diseño UX/UI 2024</span>
+                </a>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>

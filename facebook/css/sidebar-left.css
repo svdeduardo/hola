@@ -1,0 +1,222 @@
+/* ============================================
+   SIDEBAR-LEFT.CSS - Barra lateral izquierda
+   ============================================ */
+
+.sidebar-left {
+    width: 360px;
+    min-width: 280px;
+    max-width: 360px;
+    padding: 16px 8px;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Scrollbar personalizado */
+.sidebar-left::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar-left::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-left::-webkit-scrollbar-thumb {
+    background-color: #bcc0c4;
+    border-radius: 4px;
+}
+
+.sidebar-left::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af;
+}
+
+/* ============================================
+   NAVEGACIÓN IZQUIERDA
+   ============================================ */
+
+.left-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Items de navegación */
+.left-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #050505;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.left-nav-item:hover {
+    background-color: #e4e6eb;
+}
+
+/* Imagen de perfil en sidebar */
+.profile-link .left-profile-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Iconos de navegación */
+.left-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.left-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Icono Meta AI */
+.meta-ai {
+    background: linear-gradient(135deg, #0081FB 0%, #0064E0 100%);
+}
+
+/* Icono de más */
+.more-icon {
+    background-color: #e4e6eb;
+}
+
+.more-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Texto de navegación */
+.left-nav-text {
+    flex: 1;
+}
+
+/* ============================================
+   SEPARADOR
+   ============================================ */
+
+.sidebar-divider {
+    height: 1px;
+    background-color: #ced0d4;
+    margin: 8px 16px;
+}
+
+/* ============================================
+   ACCESOS DIRECTOS
+   ============================================ */
+
+.shortcuts-section {
+    padding: 0 8px;
+}
+
+.shortcuts-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #65676b;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+}
+
+/* Item de acceso directo */
+.shortcut-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #050505;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.shortcut-item:hover {
+    background-color: #e4e6eb;
+}
+
+.shortcut-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.shortcut-text {
+    flex: 1;
+}
+
+/* ============================================
+   FOOTER IZQUIERDO
+   ============================================ */
+
+.left-footer {
+    padding: 16px;
+    font-size: 13px;
+    color: #65676b;
+    line-height: 1.6;
+}
+
+.left-footer a {
+    color: #65676b;
+    text-decoration: none;
+}
+
+.left-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   ESTADOS ESPECIALES
+   ============================================ */
+
+/* Botón "Ver más" */
+.see-more {
+    display: flex;
+    align-items: center;
+}
+
+/* Hover states para iconos específicos */
+.friends-icon { background-color: #e7f3ff; }
+.memories-icon { background-color: #f0e8f6; }
+.saved-icon { background-color: #ffebe9; }
+.groups-icon { background-color: #e7f3ff; }
+.marketplace-icon { background-color: #e4f2eb; }
+
+/* Responsive: Ocultar en móvil */
+@media (max-width: 1099px) {
+    .sidebar-left {
+        display: none;
+    }
+}
+
+/* Tablet: Sidebar más compacto */
+@media (min-width: 1100px) and (max-width: 1399px) {
+    .sidebar-left {
+        width: 280px;
+        min-width: 280px;
+    }
+    
+    .left-nav-text,
+    .shortcut-text {
+        font-size: 14px;
+    }
+}
